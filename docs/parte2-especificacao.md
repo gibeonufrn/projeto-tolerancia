@@ -21,7 +21,7 @@
 | [Injeção de falhas](../FALHAS.md) | O modelo de falhas das dependências: os tipos, o que cada um faz, como ligar e como ver no log. |
 | [Testes com falhas](../TESTES-FALHAS.md) | O script `cenario.sh`, que liga cada falha e mede o estrago. |
 
-> **Leitura de apoio.** *Patterns for Fault Tolerant Software* (HANMER, Wiley, 2007), capítulos 5, 6 e 7, vistos nas aulas 07, 08 e 09.
+> **Leitura de apoio.** *Patterns for Fault Tolerant Software* (HANMER, Wiley, 2007), capítulos 5, 6 e 7, vistos nas aulas.
 
 # 1. O que esta parte pede
 
