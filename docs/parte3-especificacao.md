@@ -7,7 +7,7 @@
 | **Objetivo**            | Explicar os mecanismos de tolerância a falhas implementados na Parte 2, mostrando no código como funcionam, e provar, executando o sistema, que eles realmente melhoram a tolerância a falhas. |
 | **O que se implementa** | Só a forma de executar e medir as duas versões. O IMDTravel não muda nesta parte.                                                            |
 | **Equipe**              | A mesma das Partes 1 e 2. Mínimo 2, máximo 3 pessoas.                                                                                        |
-| **Pré-requisito**       | As tags BASELINE (Parte 1) e FAULT-TOLERANT (Parte 2), as duas subindo com um único comando.                                                |
+| **Pré-requisito**       | As tags BASELINE (Parte 1) e FAULT-TOLERANT (Parte 2)|
 | **Entrega**             | Um relatório (slides ou documento), os scripts e as saídas das execuções, e um vídeo de aproximadamente 20 minutos explicando o relatório.   |
 | **Restrição central**   | As duas versões são executadas com todas as falhas ligadas, com o mesmo procedimento e os mesmos parâmetros. Sem isso, não há comparação.   |
 
@@ -121,26 +121,3 @@ Em slides ou em documento, à escolha da equipe, com:
 - As **saídas** de cada execução das duas versões, em `evidencias/`: a saída do script e os trechos de log usados como evidência.
 - No **README**: como rodar os scripts contra cada versão, os parâmetros usados e o link do vídeo.
 - As tags BASELINE e FAULT-TOLERANT continuam existindo e funcionando, porque a demonstração depende delas.
-
-# 7. Avaliação
-
-| **Critério**                          | **Peso** | **O que distingue nota alta de nota baixa**                                                                                  |
-|---------------------------------------|----------|------------------------------------------------------------------------------------------------------------------------------|
-| **Explicação dos mecanismos**         | 30       | Cada mecanismo com falha tratada, funcionamento, código apontado, parâmetros justificados e limitações.                       |
-| **Evidências da execução**            | 35       | As duas versões com todas as falhas ligadas, mesmos parâmetros, números medidos e cada mecanismo flagrado em ação.            |
-| **Relatório**                         | 15       | Claro, completo e coerente com o código e com as evidências.                                                                 |
-| **Vídeo**                             | 15       | Explica o relatório, mostra execução real, cabe nos ~20 minutos, todos os membros falam.                                     |
-| **Reprodutibilidade**                 | 5        | Os scripts rodam seguindo o README e produzem resultados da mesma ordem dos apresentados.                                    |
-
-# 8. Erros que custam pontos
-
-| **O erro**                                              | **Por que é um erro**                                                                                     |
-|---------------------------------------------------------|-----------------------------------------------------------------------------------------------------------|
-| Mecanismo explicado, mas sem evidência de execução      | Não há como saber se ele existe fora do slide.                                                            |
-| Executar só a versão tolerante                          | Sem a BASELINE, não há com o que comparar: a melhora não aparece.                                         |
-| Parâmetros ou falhas diferentes entre as duas versões   | A diferença medida passa a ser a dos parâmetros, não a das versões.                                       |
-| Ligar só algumas falhas                                 | A especificação pede todas ligadas ao mesmo tempo: é assim que os mecanismos precisam conviver.           |
-| Captura de tela sem o script que a produziu             | Não é evidência reproduzível: é anedota.                                                                  |
-| Mostrar o arquivo inteiro em vez do trecho essencial    | O código que importa se perde; a explicação vira leitura de código.                                       |
-| Contar só as compras concluídas                         | Uma versão que conclui mais compras vendendo assentos sem registro ou com valor errado não está melhor.    |
-| Vídeo que só lê os slides, ou muito além dos 20 minutos | O vídeo explica e demonstra; não substitui nem repete o relatório.                                        |
