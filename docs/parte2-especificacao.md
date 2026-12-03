@@ -6,12 +6,12 @@
 |-------------------------|----------------------------------------------------------------------------------------------------------------------------------------------|
 | **Objetivo**            | Medir o estrago das falhas injetadas nas dependências e implementar no IMDTravel as estratégias de tolerância a falhas que o tornam resiliente a elas. |
 | **O que se implementa** | **Só o IMDTravel.** AirlinesHub, Exchange e Fidelity são os mesmos da Parte 1: caixas-pretas, com o mesmo contrato, agora com a injeção de falhas ligada (seção 3). |
-| **Equipe**              | A mesma da Parte 1. Mínimo 2, máximo 3 pessoas.                                                                                              |
+| **Equipe**              | A mesma da Parte 1, que segue na Parte 3. Mínimo 2, máximo 3 pessoas.                                                                        |
 | **Pré-requisito**       | A tag BASELINE da Parte 1.                                                                                                                   |
 | **Entrega**             | Evidências do ponto de partida (a BASELINE sob falha), tag FAULT-TOLERANT, testes que demonstram cada propriedade e as novas evidências. |
 | **Restrição central**   | Nenhum serviço é replicado. Cada serviço continua sendo exatamente um container, e nenhum serviço de dependência é alterado.                 |
 
-> **Segunda de duas partes subsequentes.** Esta parte começa onde a [Parte 1](parte1-especificacao.md) terminou, com o IMDTravel da tag BASELINE. Primeiro, as dependências passam a falhar e se mede o estrago; depois, o IMDTravel é tornado resiliente a essas falhas.
+> **Segunda de três partes subsequentes.** Esta parte começa onde a [Parte 1](parte1-especificacao.md) terminou, com o IMDTravel da tag BASELINE. Primeiro, as dependências passam a falhar e se mede o estrago; depois, o IMDTravel é tornado resiliente a essas falhas. Na [Parte 3](parte3-especificacao.md), a equipe explica os mecanismos implementados aqui e demonstra, com as duas versões, que eles funcionam.
 
 **Documentos desta parte**
 
@@ -127,7 +127,7 @@ A resposta da requisição 0 deixa de ser apenas sucesso ou fracasso. Os campos 
 
 - Todo o código, os Dockerfiles e o docker-compose.yml no mesmo repositório da parte 1 no GitHub.
 
-- Tag FAULT-TOLERANT marcando esta versão. A tag BASELINE precisa continuar existindo e funcionando, porque a comparação futura depende dela.
+- Tag FAULT-TOLERANT marcando esta versão. As tags BASELINE e FAULT-TOLERANT precisam continuar existindo e funcionando, porque a [Parte 3](parte3-especificacao.md) executa e compara as duas.
 
 - README com: como subir, como rodar os testes que demonstram as propriedades, os valores adotados para todos os parâmetros e a justificativa de cada um, e a tabela de rastreabilidade descrita abaixo.
 

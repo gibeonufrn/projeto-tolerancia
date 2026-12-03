@@ -5,11 +5,11 @@
 |                       |                                                                                                                                     |
 |-----------------------|-------------------------------------------------------------------------------------------------------------------------------------|
 | **Objetivo**          | Implementar a versão básica do sistema, instrumentá-la e medir como ela se comporta em situações normais e quando as dependências falham.       
-| **Equipe**            | Mínimo 2, máximo 3 pessoas. A mesma equipe segue na Parte 2.                                                                        |
+| **Equipe**            | Mínimo 2, máximo 3 pessoas. A mesma equipe segue nas Partes 2 e 3.                                                                  |
 | **Entrega**           | Tag BASELINE no repositório e evidências dos testes.                                    |
 | **Restrição central** | Nenhum mecanismo de tolerância a falhas nesta parte. O sistema faz a compra, registra o que aconteceu e falha quando tem de falhar. |
 
-> **Primeira de duas partes subsequentes.** Esta parte constrói o sistema sem nenhuma proteção, com as dependências sadias. A [Parte 2](parte2-especificacao.md) parte da versão entregue aqui (tag BASELINE): começa ligando a injeção de falhas nas dependências e medindo o estrago, e depois acrescenta ao IMDTravel a tolerância a falhas.
+> **Primeira de três partes subsequentes.** Esta parte constrói o sistema sem nenhuma proteção, com as dependências sadias. A [Parte 2](parte2-especificacao.md) parte da versão entregue aqui (tag BASELINE): começa ligando a injeção de falhas nas dependências e medindo o estrago, e depois acrescenta ao IMDTravel a tolerância a falhas. A [Parte 3](parte3-especificacao.md) explica os mecanismos implementados e demonstra, executando as duas versões, o que eles melhoraram.
 
 **Documentos desta parte**
 
@@ -169,7 +169,7 @@ A lista abaixo não é uma sugestão de simplicidade: é um requisito. A Parte 2
 # 6. Entrega
 - Link do repositório no GitHub, com todo o código, os Dockerfiles e o docker-compose.yml.
 
-- Tag BASELINE marcando esta versão. Ela precisa continuar existindo e funcionando depois da Parte 2 — a comparação depende disso.
+- Tag BASELINE marcando esta versão. Ela precisa continuar existindo e funcionando depois das Partes 2 e 3 — as comparações dependem disso.
 
 - README com: Explicação sobre a Linguagem e Framework utilizados, nomes dos membros da equipe, descrição dos testes realizados, o catálogo de voos usado.
 

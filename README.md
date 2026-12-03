@@ -27,28 +27,28 @@ cliente ──POST /buyTicket──▶ IMDTravel ──1. GET  /flight ──▶
 Cada serviço roda no seu próprio container, e todos sobem juntos com Docker Compose.
 Os serviços são escritos em Java com Spring Boot.
 
-## As duas partes do projeto
+## As três partes do projeto
 
-O projeto é desenvolvido em duas partes **subsequentes**, pela mesma equipe e sobre o mesmo
-repositório. A Parte 2 só começa depois que a Parte 1 está entregue, e parte do IMDTravel
-que ela produziu.
+O projeto é desenvolvido em três partes **subsequentes**, pela mesma equipe e sobre o mesmo
+repositório. Cada parte só começa depois que a anterior está entregue, e parte do que ela
+produziu.
 
 ```
-Parte 1 — a versão base                 Parte 2 — falhas e tolerância
-  o sistema funcionando, sem              ponto de partida: as dependências passam a
-  nenhuma proteção                ───▶      falhar e se mede o estrago na BASELINE
-  tag BASELINE                            depois: o IMDTravel passa a tolerar essas falhas
-                                          tag FAULT-TOLERANT
+Parte 1 — a versão base     Parte 2 — falhas e tolerância      Parte 3 — explicar e demonstrar
+  o sistema funcionando,      as dependências passam a falhar;   os mecanismos, no código, e a
+  sem nenhuma proteção  ───▶  o IMDTravel passa a tolerar  ───▶  melhora, executando as duas
+                              essas falhas                       versões com as falhas ligadas
+  tag BASELINE                tag FAULT-TOLERANT                 relatório e vídeo
 ```
 
-| | **Parte 1** | **Parte 2** |
-|---|---|---|
-| **Objetivo** | Construir e instrumentar o IMDTravel, com as dependências sadias. | Injetar falhas nas dependências, medir o estrago e tornar o IMDTravel resiliente a elas. |
-| **Tolerância a falhas** | **Proibida.** A ausência de proteção é o requisito. | **Obrigatória**, toda no IMDTravel. |
-| **O que a equipe implementa** | O IMDTravel. | O IMDTravel, a partir da versão da Parte 1. |
-| **Dependências** | AirlinesHub, Exchange e Fidelity prontos, como caixas-pretas. | As mesmas, agora com a injeção de falhas ligada. Sem nenhuma alteração pela equipe. |
-| **Entrega** | Tag `BASELINE` | Tag `FAULT-TOLERANT` (a `BASELINE` continua existindo) |
-| **Especificação** | [Parte 1](docs/parte1-especificacao.md) | [Parte 2](docs/parte2-especificacao.md) |
+| | **Parte 1** | **Parte 2** | **Parte 3** |
+|---|---|---|---|
+| **Objetivo** | Construir e instrumentar o IMDTravel, com as dependências sadias. | Injetar falhas nas dependências, medir o estrago e tornar o IMDTravel resiliente a elas. | Explicar os mecanismos de tolerância implementados e provar, executando as duas versões, que eles melhoram a tolerância. |
+| **Tolerância a falhas** | **Proibida.** A ausência de proteção é o requisito. | **Obrigatória**, toda no IMDTravel. | Nada muda: comparam-se as versões das Partes 1 e 2. |
+| **O que a equipe implementa** | O IMDTravel. | O IMDTravel, a partir da versão da Parte 1. | A forma de executar e medir as duas versões. |
+| **Dependências** | AirlinesHub, Exchange e Fidelity prontos, como caixas-pretas. | As mesmas, agora com a injeção de falhas. Sem nenhuma alteração pela equipe. | As mesmas da Parte 2, com todas as falhas ligadas. |
+| **Entrega** | Tag `BASELINE` | Tag `FAULT-TOLERANT` (a `BASELINE` continua existindo) | Relatório, scripts e saídas das execuções, vídeo de ~20 min |
+| **Especificação** | [Parte 1](docs/parte1-especificacao.md) | [Parte 2](docs/parte2-especificacao.md) | [Parte 3](docs/parte3-especificacao.md) |
 
 ---
 
@@ -131,3 +131,27 @@ As imagens `baseline` são as da Parte 1 e **não** têm a injeção: com elas, 
 | [Especificação da Parte 2](docs/parte2-especificacao.md) | O ponto de partida, o que o IMDTravel precisa garantir sob falha, as restrições e a entrega. **É a fonte da verdade.** |
 | [Injeção de falhas](FALHAS.md) | O modelo de falhas: os tipos, o que cada um faz, como ligar e como ver no log. |
 | [Testes com falhas](TESTES-FALHAS.md) | O script `cenario.sh`: liga cada falha, faz compras e mostra o estrago. |
+
+---
+
+## Parte 3 — explicar e demonstrar a tolerância a falhas
+
+Começa com as duas versões entregues: a da tag `BASELINE` (sem tolerância) e a da tag
+`FAULT-TOLERANT` (com tolerância). A equipe:
+
+1. **explica os mecanismos** de tolerância a falhas implementados na Parte 2: que falha cada
+   um trata, como funciona, quais parâmetros usa e onde está no código, mostrando o trecho;
+2. **prova que eles funcionam**: executa as duas versões com **todas as falhas ligadas** e os
+   mesmos parâmetros, compara os números e mostra, nos logs, cada mecanismo agindo.
+
+Não há ferramenta obrigatória: um script shell com `curl` basta, desde que execute as duas
+versões da mesma forma. O resultado vai num relatório (slides ou documento) e num vídeo de
+aproximadamente 20 minutos explicando o relatório.
+
+**Documentos da Parte 3:**
+
+| Documento | Conteúdo |
+|---|---|
+| [Especificação da Parte 3](docs/parte3-especificacao.md) | O que o relatório explica, as evidências exigidas, o vídeo e a entrega. **É a fonte da verdade.** |
+| [Injeção de falhas](FALHAS.md) | O modelo de falhas e como ligar cada falha. |
+| [Testes com falhas](TESTES-FALHAS.md) | O `cenario.sh`, que pode servir de ponto de partida para executar as duas versões. |
